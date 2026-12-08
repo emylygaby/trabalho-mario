@@ -8,6 +8,7 @@ import streamlit as st
 
 from src.etl import ROOT, ensure_database, read_table
 from src.figures import coordinate_chart, distribution_chart, factor_chart, prf_causes, prf_timeline, sex_chart
+from src.maps import build_prf_map_html, classify_ibge_polygon, load_londrina_boundary
 from src.story import CANVAS_ROWS, LIMITATIONS, SOURCES, STAGES, fmt
 
 st.set_page_config(page_title="Londrina | Segurança Viária 2025", page_icon="◉", layout="wide", initial_sidebar_state="expanded")
@@ -71,10 +72,23 @@ def tables(db_path: str, modified: int):
     }
 
 
+@st.cache_data(show_spinner=False)
+def cached_boundary() -> dict:
+    return load_londrina_boundary()
+
+
+@st.cache_data(show_spinner=False)
+def cached_ibge_status(db_path: str, modified: int) -> pd.Series:
+    df = read_table("prf_ocorrencias", Path(db_path))
+    return classify_ibge_polygon(df, cached_boundary())
+
+
 try:
     with st.spinner("Conferindo fontes e preparando o banco local…"):
         db = ensure_database()
-        data = tables(str(db), db.stat().st_mtime_ns)
+        db_mtime = db.stat().st_mtime_ns
+        data = tables(str(db), db_mtime)
+        ibge_status = cached_ibge_status(str(db), db_mtime)
     summary = json.loads((ROOT / "data/processed/resumo_etl.json").read_text(encoding="utf-8"))
 except Exception as exc:
     st.error(f"Não foi possível preparar os dados: {exc}")
@@ -324,6 +338,10 @@ def stage_prf():
             "A diferença é compatível com critérios distintos de registro (no local × acompanhamento posterior), "
             "mas não pode ser reconciliada sem microdados."
         )
+    with st.expander("Ver mapa interativo das ocorrências PRF em Londrina (2025)"):
+        map_html = build_prf_map_html(prf_2025, status=ibge_status.loc[prf_2025.index], boundary=cached_boundary())
+        st.iframe(map_html, height=480)
+        st.caption("Limite municipal oficial do IBGE (4113700). Ocorrências agrupadas em teal; óbitos destacados em laranja. Requer internet para carregar o mapa-base.")
     st.caption("Série PRF: 2020 vem do recorte sem ID original; 2026 é parcial até setembro (não comparar com anos fechados).")
 
 
@@ -412,12 +430,61 @@ def explore_prf():
         st.plotly_chart(prf_causes(filtered), width="stretch", key="explore_causes")
         st.caption("Causa registrada pela PRF por ocorrência (classificação própria, distinta dos fatores do PVT).")
     with tabs[1]:
-        plausible = int(filtered.coordenada_plausivel.sum())
-        if plausible:
-            st.plotly_chart(coordinate_chart(filtered), width="stretch", key="coords")
-            st.caption(f"Dispersão geográfica sem mapa-base ({fmt(plausible)} coordenadas válidas no recorte).")
+        filt_status = ibge_status.loc[filtered.index]
+        inside_n = int(filt_status.eq("Dentro de Londrina").sum())
+        outside_n = int(filt_status.eq("Fora de Londrina").sum())
+        c1, c2 = st.columns([2, 1])
+        map_mode = c1.radio(
+            "Visualização espacial",
+            ["Mapa interativo (Folium + IBGE)", "Dispersão offline (Plotly)"],
+            horizontal=True,
+            key="spatial_mode",
+        )
+        include_out = c2.toggle("Incluir pontos fora do limite IBGE", value=False, key="include_outside_ibge") if outside_n else False
+
+        if map_mode.startswith("Mapa interativo"):
+            if inside_n or (include_out and outside_n):
+                map_html = build_prf_map_html(
+                    filtered,
+                    status=filt_status,
+                    boundary=cached_boundary(),
+                    include_outside=include_out,
+                )
+                st.iframe(map_html, height=520)
+                st.caption(
+                    f"Conferência no polígono oficial do IBGE (4113700): {fmt(inside_n)} dentro de Londrina"
+                    + (f" · {fmt(outside_n)} fora do limite municipal." if outside_n else ".")
+                    + " Óbitos destacados em laranja."
+                )
+            else:
+                st.info("Nenhuma ocorrência dentro do polígono de Londrina para este filtro.")
         else:
-            st.info("Nenhuma ocorrência com coordenada válida neste filtro.")
+            plausible = int(filtered.coordenada_plausivel.sum())
+            if plausible:
+                st.plotly_chart(coordinate_chart(filtered), width="stretch", key="coords")
+                st.caption(f"Dispersão geográfica sem mapa-base ({fmt(plausible)} coordenadas válidas no recorte).")
+            else:
+                st.info("Nenhuma ocorrência com coordenada válida neste filtro.")
+
+        if outside_n:
+            with st.expander(f"Ver ocorrências fora do polígono oficial de Londrina ({fmt(outside_n)})"):
+                out_df = filtered.loc[filt_status.eq("Fora de Londrina"), ["ocorrencia_id", "data_inversa", "br", "km", "latitude", "longitude", "causa_acidente", "mortos"]]
+                st.dataframe(
+                    out_df.rename(
+                        columns={
+                            "ocorrencia_id": "ID",
+                            "data_inversa": "Data",
+                            "br": "BR",
+                            "km": "KM",
+                            "latitude": "Latitude",
+                            "longitude": "Longitude",
+                            "causa_acidente": "Causa",
+                            "mortos": "Mortos",
+                        }
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                )
     with tabs[2]:
         col_map = {
             "ocorrencia_id": "ID",
@@ -510,6 +577,10 @@ def audit_view():
                 hide_index=True,
                 width="stretch",
             )
+        with st.expander("Ver conferência espacial no polígono oficial do IBGE (2020–2026)"):
+            status_counts = ibge_status.value_counts().rename_axis("Situação").reset_index(name="Registros")
+            st.dataframe(status_counts, hide_index=True, width="stretch")
+            st.caption("Malha municipal oficial de Londrina (IBGE 4113700) salva em data/reference/londrina_ibge.geojson.")
         with st.expander(f"Ver sobreposição conferida entre recorte e anuais ({fmt(len(data['sobreposicoes']))} linhas)"):
             st.dataframe(data["sobreposicoes"], hide_index=True, width="stretch")
         with st.expander("Ver resumo técnico do ETL (JSON)"):

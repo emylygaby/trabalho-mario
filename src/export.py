@@ -8,6 +8,7 @@ import pandas as pd
 
 from src.etl import ROOT, ensure_database, read_table
 from src.figures import distribution_chart, factor_chart, prf_timeline, sex_chart
+from src.maps import build_prf_map_html, classify_ibge_polygon, load_londrina_boundary
 from src.story import CANVAS_ROWS, LIMITATIONS, SOURCES, STAGES, fmt
 
 
@@ -169,7 +170,13 @@ def export_artifacts():
     target = ROOT / "artifacts/APRESENTACAO_OFFLINE.html"
     target.parent.mkdir(exist_ok=True)
     target.write_text(html, encoding="utf-8")
+
+    boundary = load_londrina_boundary()
+    status_2025 = classify_ibge_polygon(prf_2025, boundary)
+    map_target = ROOT / "artifacts/MAPA_PRF_LONDRINA_2025.html"
+    map_target.write_text(build_prf_map_html(prf_2025, status=status_2025, boundary=boundary), encoding="utf-8")
     print(target)
+    print(map_target)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,28 @@
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+*.log
+
+# Roteiros, documentacao e testes ficam somente neste computador.
+docs/
+*.md
+ROTEIRO*.txt
+roteiro*.txt
+tests/
+requirements-dev.txt
+.coverage
+htmlcov/
+
+# Resultados gerados novamente pela aplicacao.
+data/processed/
+artifacts/
+data/raw/*.png
+data/raw/*.txt
+
+# Configuracoes locais e credenciais.
+.env
+.env.*
+.streamlit/secrets.toml
+.vscode/
+.idea/

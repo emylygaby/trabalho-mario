@@ -1,0 +1,291 @@
+{
+  "source_url": "https://cmtu.londrina.pr.gov.br/images/conteudo/2026/2025relanualsegviaria-b.pdf",
+  "source_file": "data/raw/cmtu_relatorio_2025.pdf",
+  "reference_year": 2025,
+  "method": "Transcrição de tabelas e gráficos do PDF, conferida visualmente. Cada registro mantém página e unidade. Não são microdados.",
+  "total_deaths": 59,
+  "previous_deaths": 61,
+  "pending_toxicology": 5,
+  "factors": [
+    {
+      "category": "Desrespeito à sinalização e normas gerais",
+      "count": 23,
+      "reported_percent": 39.0,
+      "weight": 214
+    },
+    {
+      "category": "Problemas com CNH",
+      "count": 20,
+      "reported_percent": 34.0,
+      "weight": 168
+    },
+    {
+      "category": "Licenciamento",
+      "count": 16,
+      "reported_percent": 27.1,
+      "weight": 102
+    },
+    {
+      "category": "Álcool",
+      "count": 14,
+      "reported_percent": 23.7,
+      "weight": 140
+    },
+    {
+      "category": "Excesso de velocidade",
+      "count": 9,
+      "reported_percent": 15.2,
+      "weight": 78
+    },
+    {
+      "category": "Atitude imprudente do pedestre",
+      "count": null,
+      "reported_percent": 13.5,
+      "weight": 70
+    },
+    {
+      "category": "Condições do veículo",
+      "count": null,
+      "reported_percent": 3.3,
+      "weight": 16
+    },
+    {
+      "category": "Visibilidade",
+      "count": null,
+      "reported_percent": 1.6,
+      "weight": 10
+    },
+    {
+      "category": "Deixar de dar preferência ao pedestre na faixa",
+      "count": null,
+      "reported_percent": 1.6,
+      "weight": 8
+    },
+    {
+      "category": "Drogas",
+      "count": null,
+      "reported_percent": 1.6,
+      "weight": 8
+    },
+    {
+      "category": "Infraestrutura",
+      "count": null,
+      "reported_percent": 1.6,
+      "weight": 4
+    },
+    {
+      "category": "Avanço de sinal vermelho ou PARE",
+      "count": null,
+      "reported_percent": null,
+      "weight": 88
+    }
+  ],
+  "distributions": [
+    {
+      "dimension": "sexo",
+      "page": 17,
+      "categories": [
+        "Masculino",
+        "Feminino"
+      ],
+      "counts": [
+        51,
+        8
+      ]
+    },
+    {
+      "dimension": "condicao_vitima",
+      "page": 17,
+      "categories": [
+        "Ocupante de motocicleta",
+        "Pedestre",
+        "Ocupante de veículo leve",
+        "Ciclista",
+        "Ocupante de veículo pesado"
+      ],
+      "counts": [
+        37,
+        9,
+        9,
+        3,
+        1
+      ]
+    },
+    {
+      "dimension": "idade",
+      "page": 27,
+      "categories": [
+        "0–7 anos",
+        "8–17 anos",
+        "18–24 anos",
+        "25–29 anos",
+        "30–39 anos",
+        "40–49 anos",
+        "50–59 anos",
+        "+60 anos (rótulo original)"
+      ],
+      "counts": [
+        0,
+        1,
+        5,
+        11,
+        13,
+        14,
+        6,
+        9
+      ]
+    },
+    {
+      "dimension": "dia_semana",
+      "page": 26,
+      "categories": [
+        "Domingo",
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Sábado"
+      ],
+      "counts": [
+        11,
+        10,
+        7,
+        8,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "dimension": "periodo",
+      "page": 28,
+      "categories": [
+        "Madrugada",
+        "Manhã",
+        "Tarde",
+        "Noite"
+      ],
+      "counts": [
+        6,
+        17,
+        13,
+        23
+      ]
+    }
+  ],
+  "monthly_versions": [
+    {
+      "version": "Boletim p. 15",
+      "page": 15,
+      "deaths": [
+        3,
+        5,
+        7,
+        5,
+        3,
+        7,
+        8,
+        5,
+        8,
+        1,
+        4,
+        2
+      ],
+      "crashes": [
+        235,
+        237,
+        268,
+        234,
+        286,
+        263,
+        261,
+        291,
+        320,
+        275,
+        293,
+        270
+      ]
+    },
+    {
+      "version": "Gráfico p. 26",
+      "page": 26,
+      "deaths": [
+        3,
+        5,
+        7,
+        5,
+        3,
+        7,
+        8,
+        5,
+        8,
+        1,
+        3,
+        4
+      ],
+      "crashes": [
+        235,
+        237,
+        268,
+        234,
+        286,
+        263,
+        261,
+        253,
+        358,
+        275,
+        293,
+        270
+      ]
+    }
+  ],
+  "quality_notes": [
+    {
+      "rule": "Divergência no total mensal",
+      "detail": "A série de óbitos da p. 15 soma 58, enquanto a p. 26 e as distribuições de perfil, dia e período somam 59. Mantidas ambas as versões; adotado 59 para as distribuições que fecham com esse total.",
+      "page": "15, 17, 26, 28"
+    },
+    {
+      "rule": "Versões mensais diferentes",
+      "detail": "As páginas 15 e 26 divergem em agosto e setembro nos sinistros e em novembro e dezembro nos óbitos. Nenhuma célula foi corrigida por suposição.",
+      "page": "15, 26"
+    },
+    {
+      "rule": "Categoria sem frequência publicada",
+      "detail": "Avanço de sinal vermelho ou PARE aparece no gráfico de pesos (88 pontos), mas não no gráfico de frequência. Frequência permanece nula e não zero.",
+      "page": "20, 21"
+    },
+    {
+      "rule": "Fatores sobrepostos",
+      "detail": "O denominador de referência publicado é 59 óbitos/casos analisados. Fatores não são mutuamente exclusivos. Não reconstruir uma tabela individual nem somar fatores como vítimas distintas.",
+      "page": "18–21"
+    },
+    {
+      "rule": "Percentuais publicados e calculados",
+      "detail": "Conservados percentuais publicados. Para contagens explícitas também calculado n/59 × 100. Não inferidas contagens a partir de percentuais arredondados.",
+      "page": "19, 20"
+    },
+    {
+      "rule": "Análise sujeita a revisão",
+      "detail": "O relatório informa cinco casos aguardando laudo toxicológico. Álcool e drogas podem ser revistos.",
+      "page": "19"
+    },
+    {
+      "rule": "Faixas etárias",
+      "detail": "Usadas as oito faixas do gráfico p. 27. Preservado o rótulo +60 sem inferir sua fronteira exata. Não misturadas com as faixas mais amplas da p. 15.",
+      "page": "15, 27"
+    },
+    {
+      "rule": "Períodos do dia",
+      "detail": "Mantidos os quatro rótulos da p. 28. A página não explicita limites horários. Não aplicada a divisão de horas usada na exploração da PRF.",
+      "page": "28"
+    },
+    {
+      "rule": "Cobertura e acompanhamento distintos",
+      "detail": "CMTU: 59 óbitos municipais, incluindo 7 atribuídos à BR-369. Arquivo PRF 2025: contagem própria de mortos registrados. A diferença não é reconciliável por soma, subtração ou pareamento sem microdados e critérios de seguimento.",
+      "page": "15, 17, 18"
+    }
+  ],
+  "source_sha256": "3a4ad0d293d2fa2ce01ee7edb60ef7dbbe90e88cc8a5b62b9d1d511c5c74b195"
+}

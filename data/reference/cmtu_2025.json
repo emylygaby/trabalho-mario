@@ -248,42 +248,42 @@
     },
     {
       "rule": "Versões mensais diferentes",
-      "detail": "As páginas 15 e 26 divergem em agosto e setembro nos sinistros e em novembro e dezembro nos óbitos. Nenhuma célula foi corrigida por suposição.",
+      "detail": "As páginas 15 e 26 divergem em agosto e setembro nos sinistros e em novembro e dezembro nos óbitos. Ambas as séries foram mantidas como publicadas.",
       "page": "15, 26"
     },
     {
       "rule": "Categoria sem frequência publicada",
-      "detail": "Avanço de sinal vermelho ou PARE aparece no gráfico de pesos (88 pontos), mas não no gráfico de frequência. Frequência permanece nula e não zero.",
+      "detail": "Avanço de sinal vermelho ou PARE aparece no gráfico de pesos (88 pontos), mas não no gráfico de frequência. A frequência permanece nula.",
       "page": "20, 21"
     },
     {
       "rule": "Fatores sobrepostos",
-      "detail": "O denominador de referência publicado é 59 óbitos/casos analisados. Fatores não são mutuamente exclusivos. Não reconstruir uma tabela individual nem somar fatores como vítimas distintas.",
+      "detail": "O denominador publicado é 59 óbitos/casos analisados. Mais de um fator pode ocorrer no mesmo sinistro, portanto os percentuais não somam 100%.",
       "page": "18–21"
     },
     {
       "rule": "Percentuais publicados e calculados",
-      "detail": "Conservados percentuais publicados. Para contagens explícitas também calculado n/59 × 100. Não inferidas contagens a partir de percentuais arredondados.",
+      "detail": "Mantidos os percentuais publicados e, onde há contagem explícita, também n/59 × 100. Contagens ausentes não foram estimadas por arredondamento.",
       "page": "19, 20"
     },
     {
       "rule": "Análise sujeita a revisão",
-      "detail": "O relatório informa cinco casos aguardando laudo toxicológico. Álcool e drogas podem ser revistos.",
+      "detail": "O relatório informa cinco casos aguardando laudo toxicológico; os números de álcool e drogas podem mudar após conclusão.",
       "page": "19"
     },
     {
       "rule": "Faixas etárias",
-      "detail": "Usadas as oito faixas do gráfico p. 27. Preservado o rótulo +60 sem inferir sua fronteira exata. Não misturadas com as faixas mais amplas da p. 15.",
+      "detail": "Adotadas as oito faixas do gráfico da p. 27, preservando o rótulo +60 sem combinar com os agrupamentos mais amplos da p. 15.",
       "page": "15, 27"
     },
     {
       "rule": "Períodos do dia",
-      "detail": "Mantidos os quatro rótulos da p. 28. A página não explicita limites horários. Não aplicada a divisão de horas usada na exploração da PRF.",
+      "detail": "Mantidos os quatro rótulos da p. 28, que não explicita faixas horárias. A divisão de horas aplicada à PRF não foi estendida à CMTU.",
       "page": "28"
     },
     {
       "rule": "Cobertura e acompanhamento distintos",
-      "detail": "CMTU: 59 óbitos municipais, incluindo 7 atribuídos à BR-369. Arquivo PRF 2025: contagem própria de mortos registrados. A diferença não é reconciliável por soma, subtração ou pareamento sem microdados e critérios de seguimento.",
+      "detail": "A CMTU registra 59 óbitos municipais (7 atribuídos à BR-369), enquanto o arquivo PRF de 2025 soma 3 mortos em Londrina. A reconciliação exige microdados e critérios de acompanhamento.",
       "page": "15, 17, 18"
     }
   ],

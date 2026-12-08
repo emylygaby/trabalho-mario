@@ -20,11 +20,15 @@ def polish(fig, height=380):
 
 
 def factor_chart(df, metric="reported_percent", limit=8):
-    title, suffix = ("Frequência publicada", "%") if metric == "reported_percent" else ("Pontuação atribuída pelo PVT", " pts")
+    title, suffix = (
+        ("Frequência publicada (fatores sobrepostos)", "%")
+        if metric == "reported_percent"
+        else ("Pontuação PVT (inclui avanço de sinal)", " pts")
+    )
     data = df.loc[df[metric].notna()].nlargest(limit, metric).sort_values(metric)
     labels = ["<br>".join(textwrap.wrap(c, 33)) for c in data.category]
     fig = go.Figure(go.Bar(x=data[metric], y=labels, orientation="h", marker_color=[TEAL if i == len(data)-1 else GREY for i in range(len(data))], text=[f"{v:g}{suffix}".replace(".", ",") for v in data[metric]], textposition="outside", customdata=data.category, hovertemplate="%{customdata}<br>%{x}"+suffix+"<extra></extra>", cliponaxis=False))
-    fig.update_layout(title=title, xaxis_title="% dos 59 óbitos/casos analisados" if metric == "reported_percent" else "Pontos PVT — unidade própria", yaxis_title=None)
+    fig.update_layout(title=title, xaxis_title="% dos 59 óbitos/casos (não somam 100%)" if metric == "reported_percent" else "Pontos PVT — unidade própria", yaxis_title=None)
     fig.update_xaxes(range=[0, float(data[metric].max())*1.25])
     return polish(fig, max(360, len(data)*55))
 

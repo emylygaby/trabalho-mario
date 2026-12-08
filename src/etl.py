@@ -224,7 +224,7 @@ def build_database(root: Path = ROOT, sig: str | None = None) -> Path:
         for m, (deaths, crashes) in enumerate(zip(version["deaths"], version["crashes"], strict=True), start=1):
             monthly.append({"version": version["version"], "page": version["page"], "month": m, "deaths": deaths, "crashes": crashes, "year": 2025})
     for pdf in sorted((root / "data/raw").glob("*.pdf")):
-        manifest.append({"arquivo": str(pdf.relative_to(root)), "sha256": digest(pdf), "bytes": pdf.stat().st_size, "encoding": "PDF", "linhas_lidas": None, "linhas_londrina": None, "data_min": None, "data_max": None, "origem": "Publicação oficial; ver fontes no README e referência JSON"})
+        manifest.append({"arquivo": str(pdf.relative_to(root)), "sha256": digest(pdf), "bytes": pdf.stat().st_size, "encoding": "PDF", "linhas_lidas": None, "linhas_londrina": None, "data_min": None, "data_max": None, "origem": "Publicação oficial (PDF)"})
     manifest.append({"arquivo": "data/reference/cmtu_2025.json", "sha256": digest(root / "data/reference/cmtu_2025.json"), "bytes": (root / "data/reference/cmtu_2025.json").stat().st_size, "encoding": "UTF-8", "linhas_lidas": None, "linhas_londrina": None, "data_min": "2025-01-01", "data_max": "2025-12-31", "origem": ref["method"]})
     quarantine = pd.concat(quarantines, ignore_index=True) if quarantines else pd.DataFrame(columns=["fonte_arquivo", "linha_origem", "motivo"])
     overlap_df = pd.DataFrame(overlaps, columns=["arquivo", "linha_origem", "ano", "chave_encontrada", "contagens_iguais", "acao"])
